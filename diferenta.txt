@@ -1,0 +1,34 @@
+DIFERENTA: DIJKSTRA vs BELLMAN-FORD
+=====================================
+
+DIJKSTRA
+--------
+- Abordare greedy: la fiecare pas extrage nodul nevizitat
+  cu costul estimat minim si relaxeaza vecinii lui.
+- Complexitate: O(V^2) cu matrice de adiacenta,
+                O((V + E) * log V) cu min-heap.
+- Functioneaza corect DOAR cu costuri nenegative.
+  Cu costuri negative poate da rezultate gresite.
+- Nu detecteaza cicluri negative.
+- In practica este mai rapid pe grafuri dense cu costuri pozitive.
+
+BELLMAN-FORD
+------------
+- Relaxeaza TOATE muchiile de (N-1) ori, fara nicio preferinta
+  pentru ordinea in care sunt procesate nodurile.
+- Complexitate: O(V * E) - mai lent decat Dijkstra.
+- Functioneaza si cu costuri NEGATIVE.
+- Detecteaza cicluri negative: daca la runda N distantele
+  se mai pot imbunatatii, exista un ciclu negativ.
+- Preferat cand graful contine muchii cu cost negativ.
+
+DIFERENTA CHEIE observata pe cele doua grafuri
+-----------------------------------------------
+Pe Graf Vechi (costuri pozitive), ambii algoritmi gasesc
+acelasi drum optim si acelasi cost total (28).
+
+Pe Graf Nou (cu costuri negative), Dijkstra nu se aplica.
+Bellman-Ford gaseste drumul 0->1->4->7->9->12->14 cu cost 12,
+exploatand muchiile negative (1->4 cu -2 si 7->9 cu -3),
+obtinand un cost total mai mic decat orice drum cu costuri
+exclusiv pozitive ar permite.
